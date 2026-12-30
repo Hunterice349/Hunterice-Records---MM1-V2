@@ -32,6 +32,24 @@ juce_add_plugin(MM1
     FORMATS VST3
 )
 
+# The original chassis PNG is larger than the GitHub connector's safe upload limit.
+# Fetch the immutable source revision only when the local asset is absent.
+set(MM1_CHASSIS_ASSET "${CMAKE_CURRENT_SOURCE_DIR}/Assets/MM1 корпус .png")
+if(NOT EXISTS "${MM1_CHASSIS_ASSET}")
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Assets")
+    file(DOWNLOAD
+        "https://raw.githubusercontent.com/Hunterice349/Hunterice-Records---MM1/f9e20995487474103af2cf928d3112e2a6a77c5a/Assets/MM1%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%20.png"
+        "${MM1_CHASSIS_ASSET}"
+        STATUS MM1_CHASSIS_DOWNLOAD_STATUS
+        TLS_VERIFY ON
+    )
+    list(GET MM1_CHASSIS_DOWNLOAD_STATUS 0 MM1_CHASSIS_DOWNLOAD_CODE)
+    if(NOT MM1_CHASSIS_DOWNLOAD_CODE EQUAL 0)
+        list(GET MM1_CHASSIS_DOWNLOAD_STATUS 1 MM1_CHASSIS_DOWNLOAD_MESSAGE)
+        message(FATAL_ERROR "Failed to download MM1 chassis asset: ${MM1_CHASSIS_DOWNLOAD_MESSAGE}")
+    endif()
+endif()
+
 juce_add_binary_data(MM1Assets
     SOURCES
         "Assets/MM1 корпус .png"
