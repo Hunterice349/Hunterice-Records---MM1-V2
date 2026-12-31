@@ -542,7 +542,7 @@ void MM1AudioProcessorEditor::paint(juce::Graphics& g)
     const juce::Rectangle<float> vu(824,174,222,214);
     g.setColour(juce::Colour(0xff030907)); g.fillRoundedRectangle(vu,7);
     g.setColour(juce::Colour(0xff39d98a)); g.drawRoundedRectangle(vu,7,2.0f);
-    g.setColour(juce::Colour(0xff64f5a8)); g.setFont(juce::Font(13.0f,juce::Font::bold));
+    g.setColour(juce::Colour(0xff64f5a8)); g.setFont(juce::Font(juce::FontOptions(13.0f).withStyle("Bold")));
     g.drawText("HUNTERICE  /  GR METER",vu.getX()+8,vu.getY()+8,vu.getWidth()-16,20,juce::Justification::centred);
     const juce::Point<float> pivot(vu.getCentreX(),vu.getBottom()-32.0f); const float radius=112.0f;
     for(int t=0;t<=10;++t) {
@@ -551,7 +551,7 @@ void MM1AudioProcessorEditor::paint(juce::Graphics& g)
         const auto out=pivot+juce::Point<float>(std::cos(angle),std::sin(angle))*radius;
         g.setColour(t>=8?juce::Colour(0xffb7ff42):juce::Colour(0xff42e995));
         g.drawLine(in.x,in.y,out.x,out.y,t%5==0?2.3f:1.2f);
-        if(t%2==0){const auto p=pivot+juce::Point<float>(std::cos(angle),std::sin(angle))*(radius-31.0f);g.setFont(10.0f);g.setColour(juce::Colour(0xff8ef7b7));g.drawText(juce::String(t*2),p.x-10,p.y-7,20,14,juce::Justification::centred);}
+        if(t%2==0){const auto p=pivot+juce::Point<float>(std::cos(angle),std::sin(angle))*(radius-31.0f);g.setFont(10.0f);g.setColour(juce::Colour(0xff8ef7b7));g.drawText(juce::String(t*2),juce::roundToInt(p.x-10.0f),juce::roundToInt(p.y-7.0f),20,14,juce::Justification::centred);}
     }
     const float gr=juce::jlimit(0.0f,20.0f,audioProcessor.getCompressorGainReductionDb());
     const float a=juce::MathConstants<float>::pi*(1.18f+0.064f*(gr/2.0f));
@@ -576,8 +576,8 @@ void MM1AudioProcessorEditor::paint(juce::Graphics& g)
     // Draw the centre cap over the PNG so the needle appears mechanically mounted.
     g.setColour(juce::Colour(0xff174c34)); g.fillEllipse(pivot.x-7,pivot.y-7,14,14);
     g.setColour(juce::Colour(0xffb7ff42)); g.drawEllipse(pivot.x-5,pivot.y-5,10,10,1.4f);
-    g.setColour(juce::Colour(0xff8ef7b7)); g.setFont(juce::Font(11.0f,juce::Font::bold));
-    g.drawText("GAIN REDUCTION  /  dB",vu.getX()+8,vu.getBottom()-23,vu.getWidth()-16,16,juce::Justification::centred);
+    g.setColour(juce::Colour(0xff8ef7b7)); g.setFont(juce::Font(juce::FontOptions(11.0f).withStyle("Bold")));
+    g.drawText("GAIN REDUCTION  /  dB",juce::roundToInt(vu.getX()+8.0f),juce::roundToInt(vu.getBottom()-23.0f),juce::roundToInt(vu.getWidth()-16.0f),16,juce::Justification::centred);
     g.setColour(juce::Colour(0xff65d99a)); g.setFont(10.0f); g.drawText("LIVE COMPRESSOR ACTIVITY",824,405,222,16,juce::Justification::centred);
 }
 
