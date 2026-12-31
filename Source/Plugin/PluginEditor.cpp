@@ -4,7 +4,8 @@
 #include <limits>
 
 void MM1KnobLookAndFeel::drawRotarySlider(juce::Graphics& g, int x, int y, int width, int height,
-                                                float sliderPos, float, float, juce::Slider&)
+                                                float sliderPos, float rotaryStartAngle,
+                                                float rotaryEndAngle, juce::Slider&)
 {
     if (!knobImage.isValid())
         return;
